@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>
+    Категория: {{ product.get_category_display }} <br>
+    Цена: {{ product.price }} <br>
+    Возрастное ограничение: {{ product.get_age_rating_display }} <br>
+    Автор: {{ product.author }} <br>
+    В наличии: {{ product.stock }}
+</p>
+<p>{{ product.description|linebreaks }}</p>
+{% endblock %}

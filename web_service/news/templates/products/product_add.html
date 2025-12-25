@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить товар{% endblock %}
+
+{% block content %}
+<h1>Добавить/Редактировать товар</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <p>
+        {{ form.name.label_tag }}<br>
+        {{ form.name }}
+    </p>
+
+    <p>
+        {{ form.slug.label_tag }}<br>
+        {{ form.slug }}
+    </p>
+
+    <p>
+        {{ form.description.label_tag }}<br>
+        {{ form.description }}
+    </p>
+
+    <p>
+        {{ form.price.label_tag }}<br>
+        {{ form.price }}
+    </p>
+
+    <p>
+        {{ form.stock.label_tag }}<br>
+        {{ form.stock }}
+    </p>
+
+    <p>
+        {{ form.category.label_tag }}<br>
+        {{ form.category }}
+    </p>
+
+    <p>
+        {{ form.age_rating.label_tag }}<br>
+        {{ form.age_rating }}
+    </p>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
